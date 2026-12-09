@@ -396,7 +396,7 @@ document.addEventListener("DOMContentLoaded", () => {
           ],
           contact: [
             "Email: fabianhendriyansahbusiness@gmail.com",
-            "GitHub: github.com/Rextt1122"
+            "GitHub: github.com/ryyv3nn"
           ],
           sudo: "Permission denied.",
           clear: () => { tOutput.innerHTML = ""; },
