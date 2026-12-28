@@ -190,7 +190,7 @@ document.addEventListener("DOMContentLoaded", () => {
           <button class="lightbox-close" aria-label="Close preview">&times;</button>
         </div>
         <div class="lightbox-img-wrap">
-          <img class="lightbox-img" id="lb-img" alt="preview">
+          <img class="lightbox-img" id="lb-img" src="" alt="preview">
         </div>
         <div class="lightbox-bottombar">ESC / CLICK OUTSIDE TO CLOSE &nbsp;&bull;&nbsp; &#8592; &#8594; TO NAVIGATE</div>
         <div class="lightbox-swipe-hint">&#8592;&nbsp; SWIPE TO NAVIGATE &nbsp;&#8594;</div>
@@ -235,7 +235,6 @@ document.addEventListener("DOMContentLoaded", () => {
   function closeLightbox() {
     lightbox.classList.remove("active");
     document.body.style.overflow = "";
-    lbImg.removeAttribute("src");
   }
 
   lbClose.addEventListener("click", closeLightbox);
@@ -287,11 +286,13 @@ document.addEventListener("DOMContentLoaded", () => {
         entries.forEach(entry => {
           if (entry.isIntersecting) {
             entry.target.classList.add("gallery-visible");
+            entry.target.classList.remove("anim-paused");
           } else {
             entry.target.classList.remove("gallery-visible");
+            entry.target.classList.add("anim-paused");
           }
         });
-      }, { threshold: 0.08, rootMargin: "0px 0px -60px 0px" });
+      }, { threshold: 0.05, rootMargin: "0px 0px -20px 0px" });
 
       gallery.querySelectorAll(".gallery-reveal").forEach((el, idx) => {
         el.style.setProperty("--idx", idx);
@@ -310,11 +311,13 @@ document.addEventListener("DOMContentLoaded", () => {
         entries.forEach(entry => {
           if (entry.isIntersecting) {
             entry.target.classList.add("project-visible");
+            entry.target.classList.remove("anim-paused");
           } else {
             entry.target.classList.remove("project-visible");
+            entry.target.classList.add("anim-paused");
           }
         });
-      }, { threshold: 0.08, rootMargin: "0px 0px -60px 0px" });
+      }, { threshold: 0.05, rootMargin: "0px 0px -20px 0px" });
 
       projectCards.forEach((card, idx) => {
         card.style.setProperty("--card-idx", idx);
