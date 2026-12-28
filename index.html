@@ -76,7 +76,7 @@
       } catch (e) { }
     })();
   </script>
-  <link rel="stylesheet" href="style.css?v=15.9" />
+  <link rel="stylesheet" href="style.css?v=16.0" />
   <style>
     ::-webkit-scrollbar {
       width: 6px;
@@ -124,38 +124,6 @@
     .clip-stamp {
       clip-path: polygon(0 0, 100% 0, 100% 85%, 93% 100%, 0 100%);
     }
-
-    @keyframes wiggle-yellow {
-
-      0%,
-      100% {
-        transform: rotate(-1deg) translate3d(0, 0, 0);
-      }
-
-      50% {
-        transform: rotate(-3deg) translate3d(0, -4px, 0);
-      }
-    }
-
-    .animate-wiggle-yellow {
-      animation: wiggle-yellow 2s ease-in-out infinite;
-    }
-
-    @keyframes float-pink {
-
-      0%,
-      100% {
-        transform: rotate(1deg) translate3d(0, 0, 0);
-      }
-
-      50% {
-        transform: rotate(3deg) translate3d(0, -6px, 0);
-      }
-    }
-
-    .animate-float-pink {
-      animation: float-pink 3s ease-in-out infinite;
-    }
   </style>
 </head>
 
@@ -195,27 +163,23 @@
           class="text-[#0038FF]">.</span></span>
     </a>
 
-    <div class="flex items-center gap-4 sm:gap-6">
+    <div class="flex items-center gap-3 sm:gap-5">
 
-      <div class="hidden lg:flex items-center gap-4 font-mono font-black text-xs tracking-widest uppercase">
-        <a href="#hero" class="nav-item hover:bg-[#FF4D8D] hover:text-white group">
-          <span class="w-1.5 h-1.5 rounded-full bg-gray-950 group-hover:bg-white transition-colors"></span>
+      <div class="hidden lg:flex items-center gap-3 font-mono font-black text-xs tracking-widest uppercase">
+        <a href="#hero" class="nav-item min-h-[44px] hover:bg-[#FF4D8D] hover:text-gray-950">
           HOME
         </a>
-
-        <a href="#projects" class="nav-item hover:bg-[#0038FF] hover:text-white group">
-          <span class="w-1.5 h-1.5 rounded-full bg-gray-950 group-hover:bg-white transition-colors"></span>
+        <a href="#projects" class="nav-item min-h-[44px] hover:bg-[#0038FF] hover:text-white">
           WORKS
         </a>
-        <a href="#gallery" class="nav-item hover:bg-[#00F2FE] hover:text-gray-950 group">
-          <span class="w-1.5 h-1.5 rounded-full bg-gray-950 transition-colors"></span>
+        <a href="#gallery" class="nav-item min-h-[44px] hover:bg-[#00F2FE] hover:text-gray-950">
           GALLERY
         </a>
       </div>
 
       <!-- Theme Toggle -->
       <button id="theme-toggle" type="button" aria-label="Toggle dark/light mode" title="Toggle theme"
-        class="nav-item group flex items-center justify-center px-3 py-1.5 sm:py-2 border-2 border-gray-950 rounded-xl shadow-[3px_3px_0_0_rgba(0,0,0,1)] bg-white active:translate-x-0.5 active:translate-y-0.5 active:shadow-none transition-all cursor-pointer focus:outline-none">
+        class="nav-item min-h-[44px] min-w-[44px] group flex items-center justify-center px-3 py-2 border-2 border-gray-950 rounded-xl shadow-[3px_3px_0_0_rgba(0,0,0,1)] bg-white active:translate-x-0.5 active:translate-y-0.5 active:shadow-none transition-all cursor-pointer focus:outline-none">
 
         <svg id="theme-icon-moon" class="w-4 h-4 text-gray-950 transition-colors" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" d="M21.752 15.002A9.72 9.72 0 0 1 18 15.75c-5.385 0-9.75-4.365-9.75-9.75 0-1.33.266-2.597.748-3.752A9.753 9.753 0 0 0 3 11.25C3 16.635 7.365 21 12.75 21a9.753 9.753 0 0 0 9.002-5.998Z"/>
@@ -227,10 +191,9 @@
       </button>
 
       <button id="mobile-menu-btn"
-        class="flex md:hidden items-center gap-2 px-3 sm:px-4 py-1.5 sm:py-2 bg-[#FACC15] border-2 border-gray-950 rounded-xl shadow-[3px_3px_0_0_rgba(0,0,0,1)] active:translate-x-1 active:translate-y-1 active:shadow-none transition-all cursor-pointer focus:outline-none">
-        <span class="w-2 h-2 rounded-full bg-[#4ADE80] border border-gray-950 animate-pulse shrink-0"></span>
+        class="flex md:hidden min-h-[44px] items-center gap-2 px-3.5 py-2 bg-[#FACC15] border-2 border-gray-950 rounded-xl shadow-[3px_3px_0_0_rgba(0,0,0,1)] active:translate-x-1 active:translate-y-1 active:shadow-none transition-all cursor-pointer focus:outline-none">
         <span
-          class="font-mono text-[10px] sm:text-xs font-black uppercase tracking-wider text-gray-950 mt-0.5">MENU</span>
+          class="font-mono text-xs font-black uppercase tracking-wider text-gray-950 leading-none">MENU</span>
         <svg class="w-4 h-4 text-gray-950 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"
           xmlns="http://www.w3.org/2000/svg">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M4 6h16M4 12h16M4 18h16"></path>
@@ -371,237 +334,138 @@
   <!-- Hero -->
   <section id="hero" class="relative min-h-[100dvh] pt-16 flex flex-col bg-[#FAFAFA] overflow-hidden">
 
-
-    <div class="absolute inset-0 flex items-center justify-center pointer-events-none z-0 select-none overflow-hidden">
-      <span
-        class="hero-watermark-bg font-oswald font-bold text-[20vw] leading-none text-gray-950 opacity-[0.025] tracking-tighter uppercase">FABIAN</span>
-    </div>
-
-
-
-
     <div
-      class="relative z-10 flex-1 w-[94%] sm:w-[96%] max-w-[1800px] mx-auto py-4 sm:py-8 lg:py-12 flex items-start sm:items-center justify-center">
-
+      class="relative z-10 flex-1 w-[94%] sm:w-[96%] max-w-[1600px] mx-auto py-4 sm:py-8 lg:py-10 flex items-start sm:items-center justify-center">
 
       <div
-        class="w-full bg-white grid-pattern border-2 border-gray-950 rounded-3xl shadow-none sm:shadow-[12px_12px_0_0_rgba(0,0,0,0.9)] px-5 py-6 sm:px-10 sm:py-8 lg:px-12 lg:py-10 relative overflow-hidden flex flex-col">
+        class="w-full bg-white grid-pattern border-2 border-gray-950 rounded-3xl shadow-none sm:shadow-[10px_10px_0_0_rgba(0,0,0,0.9)] px-5 py-6 sm:px-10 sm:py-8 lg:px-12 lg:py-10 relative overflow-hidden flex flex-col">
 
         <div
-          class="shrink-0 w-full pb-4 mb-6 md:mb-8 border-b-2 border-gray-950 flex justify-between items-center font-mono text-[9px] sm:text-xs uppercase font-black text-gray-950">
+          class="shrink-0 w-full pb-4 mb-6 md:mb-8 border-b-2 border-gray-950 flex justify-between items-center gap-2 font-mono text-[10px] sm:text-xs uppercase font-black text-gray-950">
           <span
-            class="hero-brand-pill bg-gray-950 text-white border-2 border-gray-950 px-2.5 py-1 rounded-full shadow-[2px_2px_0_0_rgba(0,0,0,1)] tracking-widest">RYVEN
-            //
-            PORTFOLIO</span>
+            class="hero-brand-pill bg-gray-950 text-white border-2 border-gray-950 px-3 py-1 rounded-full shadow-[2px_2px_0_0_rgba(0,0,0,1)] tracking-widest">RYVEN
+            // PORTFOLIO</span>
           <span
-            class="bg-white text-gray-950 border-2 border-gray-950 px-2.5 py-1 rounded-full shadow-[2px_2px_0_0_rgba(0,0,0,1)] rotate-1">Information
-            Technology</span>
+            class="bg-white text-gray-950 border-2 border-gray-950 px-3 py-1 rounded-full shadow-[2px_2px_0_0_rgba(0,0,0,1)]">COMPUTER
+            ENGINEERING</span>
         </div>
 
         <div class="w-full flex flex-col justify-center">
-          <div class="w-full grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
-            <div class="lg:col-span-4 flex flex-col gap-2.5 sm:gap-4">
+          <div class="w-full grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-10 items-center">
+            <div class="lg:col-span-5 flex flex-col gap-3 sm:gap-4">
 
-              <div class="relative group w-[92%] mx-auto">
+              <div class="relative group w-full">
                 <div
-                  class="absolute inset-0 translate-x-2 translate-y-2 sm:translate-x-3 sm:translate-y-3 bg-gray-950 rounded-2xl">
+                  class="absolute inset-0 translate-x-2 translate-y-2 sm:translate-x-2.5 sm:translate-y-2.5 bg-gray-950 rounded-2xl">
                 </div>
                 <div
-                  class="relative bg-gray-950 rounded-2xl border-2 border-gray-950 overflow-hidden w-full aspect-[16/10]">
-                  <img src="img/waguri_banner.webp" alt="Profile" fetchpriority="high" decoding="async"
-                    class="absolute inset-0 w-full h-full object-cover object-center grayscale-[30%] hover:grayscale-0 transition-all duration-500" />
-
-                  <div class="absolute inset-0 hatch-bg opacity-30 pointer-events-none mix-blend-overlay"></div>
-
-                  <div
-                    class="hero-label-overlay absolute bottom-4 left-0 right-0 flex justify-center pointer-events-none">
-                    <div
-                      class="hero-subaru-badge bg-[#0038FF] text-white font-mono text-[8px] sm:text-[9px] font-black uppercase px-2.5 py-0.5 sm:px-3 sm:py-0.5 border-2 border-gray-950 rounded-full shadow-[2px_2px_0_0_rgba(0,0,0,1)]">
-                      Waguri
-                    </div>
-                  </div>
-                  <div
-                    class="hero-ryven-pin absolute top-3 right-3 bg-[#FF4D8D] text-white font-mono text-[8px] font-black uppercase px-2.5 py-0.5 border-2 border-gray-950 rounded-full rotate-2">
-                    RYVEN // ID
-                  </div>
+                  class="relative bg-gray-950 rounded-2xl border-2 border-gray-950 overflow-hidden w-full aspect-[16/10] sm:aspect-[4/3]">
+                  <img src="img/waguri_banner.webp" alt="Ryven Banner" fetchpriority="high" decoding="async"
+                    class="absolute inset-0 w-full h-full object-cover object-center grayscale-[20%] group-hover:grayscale-0 transition-all duration-500" />
+                  <div class="absolute inset-0 hatch-bg opacity-20 pointer-events-none mix-blend-overlay"></div>
                 </div>
-
-                <div
-                  class="absolute top-8 sm:top-12 left-0 sm:left-1 md:-left-4 z-30 transform scale-[0.5] sm:scale-[0.85] origin-top-left pointer-events-none hero-floating-snippet">
-
-                  <div class="animate-[hang-swing_4s_ease-in-out_infinite] origin-hang-swing">
-                    <svg
-                      class="absolute -top-[40px] left-1/2 -translate-x-1/2 w-[100px] h-[50px] z-[-1] pointer-events-none"
-                      viewBox="0 0 100 50">
-                      <path d="M 50 8 L 20 50 M 50 8 L 80 50" stroke="#09090b" stroke-width="2.5" fill="none"
-                        stroke-linecap="round" />
-                      <circle cx="52" cy="10" r="5" fill="rgba(0,0,0,1)" />
-                      <circle cx="50" cy="8" r="5" fill="#FF4D8D" stroke="#09090b" stroke-width="2" />
-                      <circle cx="48" cy="6" r="1.5" fill="#ffffff" />
-                    </svg>
-
-                    <div
-                      class="bg-[#0038FF] border-2 border-gray-950 rounded-xl p-2 pb-2.5 shadow-[4px_4px_0_0_rgba(0,0,0,1)] flex flex-col gap-1.5 w-[160px] sm:w-[180px]">
-                      <div class="flex justify-between items-center px-1">
-                        <span
-                          class="bg-gray-950 text-white font-mono text-[8px] font-black uppercase px-2 py-0.5 rounded-md">CSS
-                          // UI UX</span>
-                        <span
-                          class="bg-white border border-gray-950 font-mono text-[8px] font-black px-1.5 py-0.5 rounded-md">v3</span>
-                      </div>
-                      <div class="bg-white border-2 border-gray-950 rounded-lg p-2.5 text-left">
-                        <pre class="font-mono text-[9px] sm:text-[10px] text-gray-800 leading-relaxed"><code><span class="text-[#FF4D8D] font-bold">.design</span> {
-  <span class="text-[#0038FF]">pixel</span>: <span class="text-[#FF5500] font-bold">perfect</span>;
-  <span class="text-[#0038FF]">vibe</span>: <span class="text-[#4ADE80] bg-gray-950 rounded-sm px-1 border border-gray-950">"brutal"</span>;
-}</code></pre>
-                      </div>
-                    </div>
-                    <div class="absolute -top-3 -right-2 text-xl sm:text-2xl rotate-12 drop-shadow-brutal">
-                    </div>
-                  </div>
-                </div>
-
               </div>
 
               <div id="hero-status-strip"
-                class="w-[92%] mx-auto mt-1 sm:mt-2 flex flex-nowrap items-center justify-center gap-0 border-2 border-gray-950 rounded-xl bg-white text-gray-950 font-mono text-[6px] sm:text-[9px] font-black uppercase tracking-tight sm:tracking-wider overflow-hidden shadow-[4px_4px_0_0_rgba(0,0,0,1)] whitespace-nowrap">
-                <span class="flex items-center gap-1 sm:gap-1.5 px-1.5 sm:px-3 py-1.5 sm:py-2 shrink-0">
-                  <span class="w-1 h-1 sm:w-1.5 sm:h-1.5 rounded-full bg-[#4ADE80] animate-pulse shrink-0"></span>
+                class="w-full flex flex-wrap items-center justify-center gap-x-2.5 gap-y-1.5 border-2 border-gray-950 rounded-xl bg-white text-gray-950 font-mono text-[10px] sm:text-xs font-black uppercase tracking-wide px-3 py-2.5 shadow-[4px_4px_0_0_rgba(0,0,0,1)]">
+                <span class="flex items-center gap-1.5 shrink-0">
+                  <span class="w-2 h-2 rounded-full bg-[#4ADE80] border border-gray-950 animate-pulse shrink-0"></span>
                   ACTIVE
                 </span>
-                <span class="text-[#FACC15] text-[4px] sm:text-[6px] shrink-0">●</span>
-                <span class="px-1.5 sm:px-3 py-1.5 sm:py-2 shrink-0">🇮🇩 INDONESIA</span>
-                <span class="text-[#FF4D8D] text-[4px] sm:text-[6px] shrink-0">●</span>
-                <span class="px-1.5 sm:px-3 py-1.5 sm:py-2 shrink-0">DEV + DESIGN</span>
-                <span class="text-[#4ADE80] text-[4px] sm:text-[6px] shrink-0">●</span>
-                <span class="px-1.5 sm:px-3 py-1.5 sm:py-2 shrink-0">SINCE 2023</span>
+                <span class="opacity-40 select-none" aria-hidden="true">/</span>
+                <span class="shrink-0">INDONESIA</span>
+                <span class="opacity-40 select-none" aria-hidden="true">/</span>
+                <span class="shrink-0">DEV + DESIGN</span>
+                <span class="opacity-40 select-none" aria-hidden="true">/</span>
+                <span class="shrink-0">SINCE 2023</span>
               </div>
 
             </div>
 
-            <div class="lg:col-span-8 flex flex-col gap-4 lg:gap-5">
+            <div class="lg:col-span-7 flex flex-col gap-4 lg:gap-5">
 
-              <div
-                class="flex items-center gap-3 font-mono text-[10px] font-black uppercase text-gray-400 tracking-widest">
-                <span class="w-8 h-px bg-gray-400 inline-block"></span>
-                <span>01 / INTRO</span>
-              </div>
-
-              <div class="flex flex-col gap-1 md:gap-1.5 relative w-full">
-
-                <div
-                  class="absolute right-[8%] -top-4 hidden xl:flex items-start justify-end pointer-events-none z-0 select-none">
-                  <span
-                    class="hero-watermark-01 font-oswald font-black text-[11rem] leading-none text-gray-950 opacity-[0.06] tracking-tighter">01</span>
-                </div>
-
-                <div
-                  class="absolute right-2 top-0 hidden xl:block w-64 h-52 dot-matrix text-gray-400 opacity-50 z-0 pointer-events-none">
-                </div>
-
+              <div class="flex flex-col gap-1.5 relative w-full">
                 <h1
                   class="font-oswald font-bold tracking-tighter uppercase text-gray-950 relative z-10 w-full hero-title-clamp-1">
                   UI/UX, FRONTEND
                 </h1>
                 <div class="flex items-center gap-2 sm:gap-3 flex-wrap">
                   <span
-                    class="font-oswald font-bold uppercase leading-none bg-[#FACC15] text-gray-950 px-3 border-2 border-gray-950 shadow-[4px_4px_0_0_rgba(0,0,0,1)] -rotate-1 inline-block animate-wiggle-yellow hero-title-clamp-2">
+                    class="font-oswald font-bold uppercase leading-none bg-[#FACC15] text-gray-950 px-3 py-0.5 border-2 border-gray-950 shadow-[4px_4px_0_0_rgba(0,0,0,1)] -rotate-1 inline-block hero-title-clamp-2">
                     & GRAPHIC
                   </span>
                   <div
-                    class="diagonal-stripe w-7 h-7 sm:w-10 sm:h-10 md:w-12 md:h-12 border-2 border-gray-950 shadow-[3px_3px_0_0_rgba(0,0,0,1)] shrink-0 animate-spin anim-dur-12">
+                    class="diagonal-stripe w-7 h-7 sm:w-10 sm:h-10 md:w-12 md:h-12 border-2 border-gray-950 shadow-[3px_3px_0_0_rgba(0,0,0,1)] shrink-0">
                   </div>
                 </div>
                 <div class="flex items-center gap-4 flex-wrap">
                   <span
-                    class="font-oswald font-bold tracking-tighter uppercase text-white bg-[#FF4D8D] px-3 sm:px-4 border-2 border-gray-950 shadow-[4px_4px_0_0_rgba(0,0,0,1)] rotate-1 inline-block animate-float-pink max-w-full hero-title-clamp-3">
+                    class="font-oswald font-bold tracking-tighter uppercase text-gray-950 bg-[#FF4D8D] px-3 sm:px-4 py-0.5 border-2 border-gray-950 shadow-[4px_4px_0_0_rgba(0,0,0,1)] rotate-1 inline-block max-w-full hero-title-clamp-3">
                     DESIGNER
                   </span>
                 </div>
-                <div class="flex items-center gap-2 sm:gap-3 flex-wrap mt-1 md:mt-2 w-full justify-between">
-                  <div class="flex items-center gap-2 sm:gap-3 flex-wrap">
-                    <span
-                      class="font-mono text-[10px] sm:text-xs font-bold uppercase bg-[#0038FF] text-white px-2.5 sm:px-3.5 py-1 border-2 border-gray-950 rounded-full shadow-[2px_2px_0_0_rgba(0,0,0,1)] hover:translate-x-0.5 hover:translate-y-0.5 hover:shadow-none cursor-default transition-all">LOC:
-                      LUMAJANG, ID</span>
-                    <span
-                      class="font-mono text-[10px] sm:text-xs font-black uppercase bg-[#FACC15] text-gray-950 px-2.5 sm:px-3.5 py-1 border-2 border-gray-950 rounded-full shadow-[2px_2px_0_0_rgba(0,0,0,1)] hover:translate-x-0.5 hover:translate-y-0.5 hover:shadow-none cursor-default transition-all">ROLE:
-                      JUNIOR DEV</span>
-                  </div>
-
-                  <div
-                    class="hidden xl:flex items-center gap-2 border-2 border-gray-950 px-3 py-1 rounded-full bg-gray-950 text-white shadow-[2px_2px_0_0_rgba(0,0,0,0.5)]">
-                    <span
-                      class="font-mono text-[9px] font-black uppercase tracking-widest leading-none blink text-[#FACC15]">KEY</span>
-                    <div class="flex h-3 gap-[1px]">
-                      <div class="w-px h-full bg-white opacity-80"></div>
-                      <div class="w-[2px] h-full bg-white opacity-90"></div>
-                      <div class="w-[1.5px] h-full bg-white opacity-70"></div>
-                      <div class="w-px h-full bg-white opacity-90"></div>
-                      <div class="w-0.5 h-full bg-white opacity-80"></div>
-                      <div class="w-[2px] h-full bg-white opacity-100"></div>
-                      <div class="w-px h-full bg-white opacity-70"></div>
-                      <div class="w-[1.5px] h-full bg-white opacity-90"></div>
-                      <div class="w-px h-full bg-white opacity-60"></div>
-                    </div>
-                  </div>
+                <div class="flex items-center gap-2 sm:gap-3 flex-wrap mt-2 w-full">
+                  <span
+                    class="font-mono text-[10px] sm:text-xs font-bold uppercase bg-[#0038FF] text-white px-3 py-1.5 border-2 border-gray-950 rounded-full shadow-[2px_2px_0_0_rgba(0,0,0,1)]">LOC:
+                    LUMAJANG, ID</span>
+                  <span
+                    class="font-mono text-[10px] sm:text-xs font-black uppercase bg-[#FACC15] text-gray-950 px-3 py-1.5 border-2 border-gray-950 rounded-full shadow-[2px_2px_0_0_rgba(0,0,0,1)]">ROLE:
+                    JUNIOR DEV</span>
                 </div>
               </div>
 
-              <div class="flex items-center gap-4 border-t-2 border-gray-950 pt-4 mt-2">
+              <div class="flex items-center gap-4 border-t-2 border-gray-950 pt-4 mt-1">
                 <span
-                  class="font-mono text-[9px] font-black uppercase text-gray-400 shrink-0 tracking-widest">ABOUT.ME</span>
-                <div class="flex-1 h-px bg-gray-200"></div>
-                <span
-                  class="hidden sm:inline-block font-mono text-xs font-black uppercase bg-[#0038FF] text-white px-3 py-1 border-2 border-gray-950 rounded-full shadow-[2px_2px_0_0_rgba(0,0,0,1)]">Computer
-                  Engineering</span>
+                  class="font-mono text-[10px] font-black uppercase text-gray-600 dark:text-zinc-300 shrink-0 tracking-widest">ABOUT ME</span>
+                <div class="flex-1 h-px bg-gray-200 dark:bg-zinc-700"></div>
               </div>
 
               <div class="border-l-4 border-[#4ADE80] pl-4">
                 <p class="font-mono text-sm sm:text-base text-gray-800 leading-relaxed">
                   Hello! I'm <strong class="bg-gray-950 text-white px-1.5">Fabian Hendriyansah</strong>, usually called
                   <strong class="text-[#FF5500]">Biyan</strong>. I'm a Computer Engineering student majoring in
-                  Information Technology. I enjoy reading, gaming, and designing.
+                  Information Technology. I build mobile apps, interfaces, and graphic visuals.
                 </p>
               </div>
 
-              <div class="flex flex-wrap items-center gap-2 sm:gap-3 pt-2">
+              <div class="flex flex-wrap items-center gap-2.5 pt-2">
                 <a href="#projects"
-                  class="shrink-0 bg-[#FF5500] text-white font-oswald text-[11px] sm:text-sm font-bold uppercase px-4 py-1.5 sm:px-6 sm:py-2.5 border-2 border-gray-950 rounded-xl shadow-[3px_3px_0_0_rgba(0,0,0,1)] sm:shadow-[4px_4px_0_0_rgba(0,0,0,1)] hover:bg-gray-950 hover:shadow-[2px_2px_0_0_rgba(0,0,0,1)] hover:translate-x-0.5 hover:translate-y-0.5 transition-all whitespace-nowrap">
+                  class="shrink-0 min-h-[44px] inline-flex items-center bg-[#FF5500] text-gray-950 font-oswald text-xs sm:text-sm font-bold uppercase px-5 py-2.5 border-2 border-gray-950 rounded-xl shadow-[4px_4px_0_0_rgba(0,0,0,1)] hover:bg-gray-950 hover:text-white hover:shadow-none hover:translate-x-0.5 hover:translate-y-0.5 transition-all whitespace-nowrap">
                   SEE WORKS →
                 </a>
-                <div class="w-px h-5 bg-gray-300 shrink-0 hidden sm:block"></div>
-                <div class="hero-social-row flex flex-wrap items-center gap-2 sm:gap-2">
+                <div class="w-px h-6 bg-gray-300 dark:bg-zinc-700 shrink-0 hidden sm:block"></div>
+                <div class="hero-social-row flex flex-wrap items-center gap-2">
                   <a href="https://github.com/ryyv3nn" target="_blank" rel="noopener noreferrer"
-                    class="inline-flex items-center gap-1 font-mono text-[9px] sm:text-xs font-black uppercase px-2.5 py-1 sm:px-4 sm:py-2 border-2 border-gray-950 rounded-xl bg-white hover:bg-gray-950 hover:text-white shadow-[2px_2px_0_0_rgba(0,0,0,1)] hover:shadow-none hover:translate-x-0.5 hover:translate-y-0.5 transition-all">
-                    <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                    class="min-h-[44px] inline-flex items-center gap-1.5 font-mono text-[10px] sm:text-xs font-black uppercase px-3 sm:px-3.5 py-2 border-2 border-gray-950 rounded-xl bg-white hover:bg-gray-950 hover:text-white shadow-[2px_2px_0_0_rgba(0,0,0,1)] hover:shadow-none hover:translate-x-0.5 hover:translate-y-0.5 transition-all">
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
                       <path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M17 7H7M17 7V17" />
                     </svg>
                     GITHUB
                   </a>
                   <a href="https://www.instagram.com/fabiiyaan_/" target="_blank" rel="noopener noreferrer"
-                    class="inline-flex items-center gap-1 font-mono text-[9px] sm:text-xs font-black uppercase px-2.5 py-1 sm:px-4 sm:py-2 border-2 border-gray-950 rounded-xl bg-white hover:bg-[#FF4D8D] hover:text-white shadow-[2px_2px_0_0_rgba(0,0,0,1)] hover:shadow-none hover:translate-x-0.5 hover:translate-y-0.5 transition-all">
-                    <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                    class="min-h-[44px] inline-flex items-center gap-1.5 font-mono text-[10px] sm:text-xs font-black uppercase px-3 sm:px-3.5 py-2 border-2 border-gray-950 rounded-xl bg-white hover:bg-[#FF4D8D] hover:text-gray-950 shadow-[2px_2px_0_0_rgba(0,0,0,1)] hover:shadow-none hover:translate-x-0.5 hover:translate-y-0.5 transition-all">
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
                       <path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M17 7H7M17 7V17" />
                     </svg>
                     INSTAGRAM
                   </a>
                   <a href="https://www.tiktok.com/@fabiyaan_" target="_blank" rel="noopener noreferrer"
-                    class="inline-flex items-center gap-1 font-mono text-[9px] sm:text-xs font-black uppercase px-2.5 py-1 sm:px-4 sm:py-2 border-2 border-gray-950 rounded-xl bg-white hover:bg-gray-950 hover:text-[#00F2FE] shadow-[2px_2px_0_0_rgba(0,0,0,1)] hover:shadow-none hover:translate-x-0.5 hover:translate-y-0.5 transition-all">
-                    <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                    class="min-h-[44px] inline-flex items-center gap-1.5 font-mono text-[10px] sm:text-xs font-black uppercase px-3 sm:px-3.5 py-2 border-2 border-gray-950 rounded-xl bg-white hover:bg-gray-950 hover:text-[#00F2FE] shadow-[2px_2px_0_0_rgba(0,0,0,1)] hover:shadow-none hover:translate-x-0.5 hover:translate-y-0.5 transition-all">
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
                       <path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M17 7H7M17 7V17" />
                     </svg>
                     TIKTOK
                   </a>
                   <a href="mailto:fabianhendriyansahbusiness@gmail.com"
-                    class="inline-flex items-center gap-1 font-mono text-[9px] sm:text-xs font-black uppercase px-2.5 py-1 sm:px-4 sm:py-2 border-2 border-gray-950 rounded-xl bg-white hover:bg-[#EA4335] hover:text-white shadow-[2px_2px_0_0_rgba(0,0,0,1)] hover:shadow-none hover:translate-x-0.5 hover:translate-y-0.5 transition-all">
-                    <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                    class="min-h-[44px] inline-flex items-center gap-1.5 font-mono text-[10px] sm:text-xs font-black uppercase px-3 sm:px-3.5 py-2 border-2 border-gray-950 rounded-xl bg-white hover:bg-[#EA4335] hover:text-white shadow-[2px_2px_0_0_rgba(0,0,0,1)] hover:shadow-none hover:translate-x-0.5 hover:translate-y-0.5 transition-all">
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
                       <path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M17 7H7M17 7V17" />
                     </svg>
                     GMAIL
                   </a>
                   <a href="https://www.facebook.com/yan.226312" target="_blank" rel="noopener noreferrer"
-                    class="inline-flex items-center gap-1 font-mono text-[9px] sm:text-xs font-black uppercase px-2.5 py-1 sm:px-4 sm:py-2 border-2 border-gray-950 rounded-xl bg-white hover:bg-[#1877F2] hover:text-white shadow-[2px_2px_0_0_rgba(0,0,0,1)] hover:shadow-none hover:translate-x-0.5 hover:translate-y-0.5 transition-all">
-                    <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                    class="min-h-[44px] inline-flex items-center gap-1.5 font-mono text-[10px] sm:text-xs font-black uppercase px-3 sm:px-3.5 py-2 border-2 border-gray-950 rounded-xl bg-white hover:bg-[#1877F2] hover:text-white shadow-[2px_2px_0_0_rgba(0,0,0,1)] hover:shadow-none hover:translate-x-0.5 hover:translate-y-0.5 transition-all">
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
                       <path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M17 7H7M17 7V17" />
                     </svg>
                     FACEBOOK
@@ -611,14 +475,6 @@
             </div>
           </div>
 
-          <div
-            class="shrink-0 w-full pt-4 mt-6 md:mt-8 border-t-2 border-gray-950 flex justify-between items-end font-mono text-[9px] sm:text-xs uppercase font-black text-gray-950">
-            <span class="tracking-widest">01
-              // PORTOFOLIO</span>
-            <span class="tracking-widest text-right">INFORMATION
-              TECHNOLOGY</span>
-          </div>
-
         </div>
       </div>
     </div>
@@ -626,395 +482,252 @@
   </section>
 
   <!-- Projects -->
-  <section id="projects" class="py-8 sm:py-12 lg:py-16 bg-[#FAFAFA] border-t-2 border-gray-950 relative overflow-hidden">
+  <section id="projects" class="py-10 sm:py-14 lg:py-16 bg-[#FAFAFA] border-t-2 border-gray-950 relative overflow-hidden">
 
-
-    <div
-      class="absolute bottom-0 left-0 w-64 h-32 bg-[#FF4D8D] opacity-10 pointer-events-none border-t-2 border-r-2 border-gray-950">
-    </div>
-
-    <div class="relative z-10 flex-1 w-[94%] sm:w-[96%] max-w-[1800px] mx-auto flex items-center justify-center">
-
+    <div class="relative z-10 flex-1 w-[94%] sm:w-[96%] max-w-[1600px] mx-auto flex items-center justify-center">
 
       <div
-        class="w-full bg-white border-2 border-gray-950 rounded-3xl shadow-none sm:shadow-[12px_12px_0_0_rgba(0,0,0,0.9)] px-5 py-6 sm:px-10 sm:py-8 lg:px-12 lg:py-10 relative overflow-hidden flex flex-col bg-grid-pattern">
+        class="w-full bg-white border-2 border-gray-950 rounded-3xl shadow-none sm:shadow-[10px_10px_0_0_rgba(0,0,0,0.9)] px-5 py-6 sm:px-10 sm:py-8 lg:px-12 lg:py-10 relative overflow-hidden flex flex-col bg-grid-pattern">
 
-
-
-        <div class="flex items-end justify-between mb-10 pb-5 border-b-2 border-gray-950">
-          <div>
-            <div class="font-mono text-[10px] font-black uppercase text-gray-400 tracking-widest mb-1">02 / SELECTED
-              WORKS
-            </div>
-            <h2 class="font-oswald text-5xl sm:text-7xl font-bold uppercase leading-none tracking-tighter">WEB<span
-                class="text-[#0038FF]">.</span>PROJECTS</h2>
-          </div>
+        <div class="flex flex-wrap items-center justify-between gap-4 mb-8 pb-5 border-b-2 border-gray-950">
+          <h2 class="font-oswald text-4xl sm:text-6xl font-bold uppercase leading-none tracking-tighter">SELECTED<span
+              class="text-[#0038FF]">.</span>WORKS</h2>
           <a href="https://github.com/ryyv3nn" target="_blank" rel="noopener noreferrer"
-            class="hidden sm:inline-flex items-center gap-1.5 font-mono text-[9px] font-black uppercase px-3 py-1.5 border-2 border-gray-950 rounded-xl bg-white hover:bg-gray-950 hover:text-white shadow-[2px_2px_0_0_rgba(0,0,0,1)] transition-all self-start">
-            <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+            class="min-h-[44px] inline-flex items-center gap-1.5 font-mono text-[10px] sm:text-xs font-black uppercase px-4 py-2 border-2 border-gray-950 rounded-xl bg-white hover:bg-gray-950 hover:text-white shadow-[2px_2px_0_0_rgba(0,0,0,1)] transition-all whitespace-nowrap">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M17 7H7M17 7V17" />
             </svg>
             ALL ON GITHUB</a>
         </div>
 
+        <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5">
 
-        <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4 sm:gap-5">
-
-          <div class="project-reveal animate-float anim-dur-3-5 anim-delay-0-2" style="--card-idx: 0;">
+          <div class="project-reveal" style="--card-idx: 0;">
             <a href="https://github.com/ryyv3nn/_jamkot" target="_blank" rel="noopener noreferrer"
-              class="h-full group relative rotate-1 hover:rotate-0 bg-white border-2 border-t-[4px] border-gray-950 border-t-[#FACC15] rounded-[20px] p-4 sm:p-6 shadow-[4px_4px_0_0_rgba(0,0,0,1)] hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[8px_8px_0_0_rgba(0,0,0,1)] transition-all flex flex-col justify-between">
-              <div class="flex justify-between items-center mb-2 sm:mb-4 border-b-2 border-gray-950 pb-1.5 sm:pb-3">
-                <div class="flex items-center gap-1.5">
-                  <div class="w-2 h-2 sm:w-2.5 sm:h-2.5 bg-gray-950 border border-gray-950"></div>
-                  <div class="w-2 h-2 sm:w-2.5 sm:h-2.5 bg-[#FF4D8D] border border-gray-950"></div>
-                  <div class="w-2 h-2 sm:w-2.5 sm:h-2.5 bg-[#4ADE80] border border-gray-950"></div>
-                  <span
-                    class="ml-2 font-mono text-[8px] sm:text-[9px] font-black uppercase text-gray-500 tracking-widest hidden sm:inline-block">PHP
-                    LARAVEL</span>
-                </div>
+              class="h-full group bg-white border-2 border-t-[4px] border-gray-950 border-t-[#FACC15] rounded-[20px] p-5 sm:p-6 shadow-[4px_4px_0_0_rgba(0,0,0,1)] hover:-translate-y-1 hover:shadow-[8px_8px_0_0_rgba(0,0,0,1)] transition-all flex flex-col justify-between">
+              <div class="flex justify-between items-center gap-2 mb-4 border-b-2 border-gray-950 pb-3">
                 <span
-                  class="github-date font-mono text-[8px] sm:text-[9px] font-black tracking-widest text-gray-950 border-b border-gray-950 border-dashed"
-                  data-repo="ryyv3nn/_jamkot">SYNCING...</span>
+                  class="font-mono text-[10px] font-black uppercase bg-[#FACC15] text-gray-950 px-3 py-1 rounded-full border-2 border-gray-950">FULLSTACK
+                  / WEB</span>
+                <span
+                  class="github-date font-mono text-[10px] font-bold tracking-wider text-gray-600"
+                  data-repo="ryyv3nn/_jamkot" data-fallback="2026-05-20">SYNCING...</span>
               </div>
 
-              <div class="mb-2 sm:mb-4">
-                <div class="flex justify-between items-end mb-1 sm:mb-2">
-                  <h3
-                    class="font-oswald text-2xl sm:text-3xl lg:text-4xl font-bold uppercase tracking-tighter text-gray-950 leading-none">
-                    Jamkot</h3>
-                  <span
-                    class="font-mono text-[9px] font-bold text-gray-950 bg-gray-100 px-2 py-1 rounded-md border border-gray-200 hidden xl:inline-block">(jamkot-web)</span>
-                </div>
-                <div class="flex flex-wrap gap-1.5">
-                  <span
-                    class="font-mono text-[7px] sm:text-[8px] font-black uppercase bg-[#0038FF] text-white px-2.5 py-0.5 sm:px-3 sm:py-1 rounded-full border-2 border-gray-950">FULLSTACK
-                    / WEB</span>
-                </div>
+              <div class="mb-4">
+                <h3
+                  class="font-oswald text-2xl sm:text-3xl font-bold uppercase tracking-tighter text-gray-950 leading-none mb-3">
+                  Jamkot</h3>
+                <p class="font-mono text-xs sm:text-sm text-gray-600 leading-relaxed">
+                  Laravel portal with role-based auth, live operational dashboard, and regional administration workflows.
+                </p>
               </div>
 
-              <p
-                class="font-mono text-[10px] sm:text-xs text-gray-600 leading-relaxed border-b-2 border-gray-950 pb-2.5 mb-2.5 sm:pb-5 sm:mb-4">
-                Web application built with Laravel PHP framework. Full-stack project with authentication & dashboard.
-              </p>
-
-              <div class="flex items-center justify-between mt-auto">
+              <div class="flex items-center justify-between flex-wrap gap-2 mt-auto pt-4 border-t-2 border-gray-950">
                 <div class="flex gap-1.5 flex-wrap">
                   <span
-                    class="font-mono text-[7px] sm:text-[8px] font-black uppercase bg-white text-gray-950 px-2.5 py-0.5 sm:px-3 sm:py-1 border-2 border-gray-950 rounded-full">PHP</span>
+                    class="font-mono text-[10px] font-black uppercase bg-white text-gray-950 px-2.5 py-1 border-2 border-gray-950 rounded-full">PHP</span>
                   <span
-                    class="font-mono text-[7px] sm:text-[8px] font-black uppercase bg-white text-gray-950 px-2.5 py-0.5 sm:px-3 sm:py-1 border-2 border-gray-950 rounded-full">LARAVEL</span>
+                    class="font-mono text-[10px] font-black uppercase bg-white text-gray-950 px-2.5 py-1 border-2 border-gray-950 rounded-full">LARAVEL</span>
                   <span
-                    class="font-mono text-[7px] sm:text-[8px] font-black uppercase bg-white text-gray-950 px-2.5 py-0.5 sm:px-3 sm:py-1 border-2 border-gray-950 rounded-full">TAILWIND</span>
+                    class="font-mono text-[10px] font-black uppercase bg-white text-gray-950 px-2.5 py-1 border-2 border-gray-950 rounded-full">TAILWIND</span>
                 </div>
                 <div
-                  class="font-mono text-[8px] sm:text-[9px] font-black uppercase bg-[#FACC15] text-gray-950 px-2.5 py-1 sm:px-4 sm:py-2 border-2 border-gray-950 rounded-xl group-hover:bg-gray-950 group-hover:text-white transition-colors shadow-[2px_2px_0_0_rgba(0,0,0,1)] whitespace-nowrap ml-2">
-                  VIEW SOURCE [->]
+                  class="min-h-[44px] inline-flex items-center font-mono text-[10px] font-black uppercase bg-[#FACC15] text-gray-950 px-4 py-2 border-2 border-gray-950 rounded-xl group-hover:bg-gray-950 group-hover:text-white transition-colors shadow-[2px_2px_0_0_rgba(0,0,0,1)] whitespace-nowrap">
+                  VIEW SOURCE →
                 </div>
               </div>
             </a>
           </div>
 
-          <div class="project-reveal animate-float anim-dur-4-2 anim-delay-0-7" style="--card-idx: 1;">
+          <div class="project-reveal" style="--card-idx: 1;">
             <a href="https://github.com/ryyv3nn/Sticker" target="_blank" rel="noopener noreferrer"
-              class="h-full group relative -rotate-1 hover:rotate-0 bg-white border-2 border-t-[4px] border-gray-950 border-t-[#00F2FE] rounded-[20px] p-4 sm:p-6 shadow-[4px_4px_0_0_rgba(0,0,0,1)] hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[8px_8px_0_0_rgba(0,0,0,1)] transition-all flex flex-col justify-between">
-              <div class="flex justify-between items-center mb-2 sm:mb-4 border-b-2 border-gray-950 pb-1.5 sm:pb-3">
-                <div class="flex items-center gap-1.5">
-                  <div class="w-2 h-2 sm:w-2.5 sm:h-2.5 bg-gray-950 border border-gray-950"></div>
-                  <div class="w-2 h-2 sm:w-2.5 sm:h-2.5 bg-[#00F2FE] border border-gray-950"></div>
-                  <div class="w-2 h-2 sm:w-2.5 sm:h-2.5 bg-[#FF4D8D] border border-gray-950"></div>
-                  <span
-                    class="ml-2 font-mono text-[8px] sm:text-[9px] font-black uppercase text-gray-500 tracking-widest hidden sm:inline-block">JS
-                    NODEJS</span>
-                </div>
+              class="h-full group bg-white border-2 border-t-[4px] border-gray-950 border-t-[#00F2FE] rounded-[20px] p-5 sm:p-6 shadow-[4px_4px_0_0_rgba(0,0,0,1)] hover:-translate-y-1 hover:shadow-[8px_8px_0_0_rgba(0,0,0,1)] transition-all flex flex-col justify-between">
+              <div class="flex justify-between items-center gap-2 mb-4 border-b-2 border-gray-950 pb-3">
                 <span
-                  class="github-date font-mono text-[8px] sm:text-[9px] font-black tracking-widest text-gray-950 border-b border-gray-950 border-dashed"
-                  data-repo="ryyv3nn/Sticker">SYNCING...</span>
+                  class="font-mono text-[10px] font-black uppercase bg-[#00F2FE] text-gray-950 px-3 py-1 rounded-full border-2 border-gray-950">WEB
+                  TOOL</span>
+                <span
+                  class="github-date font-mono text-[10px] font-bold tracking-wider text-gray-600"
+                  data-repo="ryyv3nn/Sticker" data-fallback="2026-08-09">SYNCING...</span>
               </div>
 
-              <div class="mb-2 sm:mb-4">
-                <div class="flex justify-between items-end mb-1 sm:mb-2">
-                  <h3
-                    class="font-oswald text-2xl sm:text-3xl lg:text-4xl font-bold uppercase tracking-tighter text-gray-950 leading-none">
-                    Sticker</h3>
-                  <span
-                    class="font-mono text-[9px] font-bold text-gray-950 bg-gray-100 px-2 py-1 rounded-md border border-gray-200 hidden xl:inline-block">(sticker-project)</span>
-                </div>
-                <div class="flex flex-wrap gap-1.5">
-                  <span
-                    class="font-mono text-[7px] sm:text-[8px] font-black uppercase bg-[#00F2FE] text-gray-950 px-2.5 py-0.5 sm:px-3 sm:py-1 rounded-full border-2 border-gray-950">PROJECT
-                    / APP</span>
-                </div>
+              <div class="mb-4">
+                <h3
+                  class="font-oswald text-2xl sm:text-3xl font-bold uppercase tracking-tighter text-gray-950 leading-none mb-3">
+                  Sticker</h3>
+                <p class="font-mono text-xs sm:text-sm text-gray-600 leading-relaxed">
+                  Print-ready sticker sheet generator that arranges and exports SVG assets into cut-ready layouts.
+                </p>
               </div>
 
-              <p
-                class="font-mono text-[10px] sm:text-xs text-gray-600 leading-relaxed border-b-2 border-gray-950 pb-2.5 mb-2.5 sm:pb-5 sm:mb-4">
-                Sticker web app. Generate and export printable sticker sheets from SVG sources.
-              </p>
-
-              <div class="flex items-center justify-between mt-auto">
+              <div class="flex items-center justify-between flex-wrap gap-2 mt-auto pt-4 border-t-2 border-gray-950">
                 <div class="flex gap-1.5 flex-wrap">
                   <span
-                    class="font-mono text-[7px] sm:text-[8px] font-black uppercase bg-white text-gray-950 px-2.5 py-0.5 sm:px-3 sm:py-1 border-2 border-gray-950 rounded-full">JS</span>
+                    class="font-mono text-[10px] font-black uppercase bg-white text-gray-950 px-2.5 py-1 border-2 border-gray-950 rounded-full">JS</span>
                   <span
-                    class="font-mono text-[7px] sm:text-[8px] font-black uppercase bg-white text-gray-950 px-2.5 py-0.5 sm:px-3 sm:py-1 border-2 border-gray-950 rounded-full">NODEJS</span>
+                    class="font-mono text-[10px] font-black uppercase bg-white text-gray-950 px-2.5 py-1 border-2 border-gray-950 rounded-full">NODEJS</span>
                 </div>
                 <div
-                  class="font-mono text-[8px] sm:text-[9px] font-black uppercase bg-[#00F2FE] text-gray-950 px-2.5 py-1 sm:px-4 sm:py-2 border-2 border-gray-950 rounded-xl group-hover:bg-gray-950 group-hover:text-white transition-colors shadow-[2px_2px_0_0_rgba(0,0,0,1)] whitespace-nowrap ml-2">
-                  VIEW SOURCE [->]
+                  class="min-h-[44px] inline-flex items-center font-mono text-[10px] font-black uppercase bg-[#00F2FE] text-gray-950 px-4 py-2 border-2 border-gray-950 rounded-xl group-hover:bg-gray-950 group-hover:text-white transition-colors shadow-[2px_2px_0_0_rgba(0,0,0,1)] whitespace-nowrap">
+                  VIEW SOURCE →
                 </div>
               </div>
             </a>
           </div>
 
-
-          <div class="project-reveal animate-float anim-dur-5 anim-delay-0-5" style="--card-idx: 2;">
+          <div class="project-reveal" style="--card-idx: 2;">
             <a href="https://github.com/ryyv3nn/Pharma" target="_blank" rel="noopener noreferrer"
-              class="h-full group relative -rotate-1 hover:rotate-0 bg-white border-2 border-t-[4px] border-gray-950 border-t-[#4ADE80] rounded-[20px] p-4 sm:p-6 shadow-[4px_4px_0_0_rgba(0,0,0,1)] hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[8px_8px_0_0_rgba(0,0,0,1)] transition-all flex flex-col justify-between">
-
-              <div class="flex justify-between items-center mb-2 sm:mb-4 border-b-2 border-gray-950 pb-1.5 sm:pb-3">
-                <div class="flex items-center gap-1.5">
-                  <div class="w-2 h-2 sm:w-2.5 sm:h-2.5 bg-gray-950 border border-gray-950"></div>
-                  <div class="w-2 h-2 sm:w-2.5 sm:h-2.5 bg-[#4ADE80] border border-gray-950"></div>
-                  <div class="w-2 h-2 sm:w-2.5 sm:h-2.5 bg-[#0038FF] border border-gray-950"></div>
-                  <span
-                    class="ml-2 font-mono text-[8px] sm:text-[9px] font-black uppercase text-gray-500 tracking-widest hidden sm:inline-block">FLUTTER
-                    MQTT IOT</span>
-                </div>
+              class="h-full group bg-white border-2 border-t-[4px] border-gray-950 border-t-[#4ADE80] rounded-[20px] p-5 sm:p-6 shadow-[4px_4px_0_0_rgba(0,0,0,1)] hover:-translate-y-1 hover:shadow-[8px_8px_0_0_rgba(0,0,0,1)] transition-all flex flex-col justify-between">
+              <div class="flex justify-between items-center gap-2 mb-4 border-b-2 border-gray-950 pb-3">
                 <span
-                  class="github-date font-mono text-[8px] sm:text-[9px] font-black tracking-widest text-gray-950 border-b border-gray-950 border-dashed"
+                  class="font-mono text-[10px] font-black uppercase bg-[#4ADE80] text-gray-950 px-3 py-1 rounded-full border-2 border-gray-950">IOT
+                  / MOBILE</span>
+                <span
+                  class="github-date font-mono text-[10px] font-bold tracking-wider text-gray-600"
                   data-repo="ryyv3nn/Pharma" data-fallback="2026-10-21">SYNCING...</span>
               </div>
 
-
-              <div class="mb-2 sm:mb-4">
-                <div class="flex justify-between items-end mb-1 sm:mb-2">
-                  <h3
-                    class="font-oswald text-2xl sm:text-3xl lg:text-4xl font-bold uppercase tracking-tighter text-gray-950 leading-none">
-                    Pharma Medic</h3>
-                  <span
-                    class="font-mono text-[9px] font-bold text-gray-950 bg-gray-100 px-2 py-1 rounded-md border border-gray-200 hidden xl:inline-block">(pharma-storage)</span>
-                </div>
-
-                <div class="flex flex-wrap gap-1.5">
-                  <span
-                    class="font-mono text-[7px] sm:text-[8px] font-black uppercase bg-[#4ADE80] text-gray-950 px-2.5 py-0.5 sm:px-3 sm:py-1 rounded-full border-2 border-gray-950">IOT
-                    / PHARMACY</span>
-                </div>
+              <div class="mb-4">
+                <h3
+                  class="font-oswald text-2xl sm:text-3xl font-bold uppercase tracking-tighter text-gray-950 leading-none mb-3">
+                  Pharma Medic</h3>
+                <p class="font-mono text-xs sm:text-sm text-gray-600 leading-relaxed">
+                  Vaccine cold-chain monitor with live MQTT telemetry, 3D warehouse digital twin, and threshold alerts.
+                </p>
               </div>
 
-
-              <p
-                class="font-mono text-[10px] sm:text-xs text-gray-600 leading-relaxed border-b-2 border-gray-950 pb-2.5 mb-2.5 sm:pb-5 sm:mb-4">
-                IoT monitoring system for pharmaceutical storage & vaccine cold chain. Real-time telemetry via MQTT, 3D warehouse digital twin, and alerts.
-              </p>
-
-
-              <div class="flex items-center justify-between mt-auto">
+              <div class="flex items-center justify-between flex-wrap gap-2 mt-auto pt-4 border-t-2 border-gray-950">
                 <div class="flex gap-1.5 flex-wrap">
                   <span
-                    class="font-mono text-[7px] sm:text-[8px] font-black uppercase bg-white text-gray-950 px-2.5 py-0.5 sm:px-3 sm:py-1 border-2 border-gray-950 rounded-full">FLUTTER</span>
+                    class="font-mono text-[10px] font-black uppercase bg-white text-gray-950 px-2.5 py-1 border-2 border-gray-950 rounded-full">FLUTTER</span>
                   <span
-                    class="font-mono text-[7px] sm:text-[8px] font-black uppercase bg-white text-gray-950 px-2.5 py-0.5 sm:px-3 sm:py-1 border-2 border-gray-950 rounded-full">DART</span>
+                    class="font-mono text-[10px] font-black uppercase bg-white text-gray-950 px-2.5 py-1 border-2 border-gray-950 rounded-full">DART</span>
                   <span
-                    class="font-mono text-[7px] sm:text-[8px] font-black uppercase bg-white text-gray-950 px-2.5 py-0.5 sm:px-3 sm:py-1 border-2 border-gray-950 rounded-full">MQTT</span>
+                    class="font-mono text-[10px] font-black uppercase bg-white text-gray-950 px-2.5 py-1 border-2 border-gray-950 rounded-full">MQTT</span>
                 </div>
                 <div
-                  class="font-mono text-[8px] sm:text-[9px] font-black uppercase bg-[#4ADE80] text-gray-950 px-2.5 py-1 sm:px-4 sm:py-2 border-2 border-gray-950 rounded-xl group-hover:bg-gray-950 group-hover:text-white transition-colors shadow-[2px_2px_0_0_rgba(0,0,0,1)] whitespace-nowrap ml-2">
-                  VIEW SOURCE [->]
+                  class="min-h-[44px] inline-flex items-center font-mono text-[10px] font-black uppercase bg-[#4ADE80] text-gray-950 px-4 py-2 border-2 border-gray-950 rounded-xl group-hover:bg-gray-950 group-hover:text-white transition-colors shadow-[2px_2px_0_0_rgba(0,0,0,1)] whitespace-nowrap">
+                  VIEW SOURCE →
                 </div>
               </div>
             </a>
           </div>
 
-
-          <div class="project-reveal animate-float anim-dur-4-6 anim-delay-0-2" style="--card-idx: 3;">
+          <div class="project-reveal" style="--card-idx: 3;">
             <a href="https://github.com/ryyv3nn/Digimon-RA2" target="_blank" rel="noopener noreferrer"
-              class="h-full group relative rotate-1 hover:rotate-0 bg-white border-2 border-t-[4px] border-gray-950 border-t-[#0038FF] rounded-[20px] p-4 sm:p-6 shadow-[4px_4px_0_0_rgba(0,0,0,1)] hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[8px_8px_0_0_rgba(0,0,0,1)] transition-all flex flex-col justify-between">
-
-              <div class="flex justify-between items-center mb-2 sm:mb-4 border-b-2 border-gray-950 pb-1.5 sm:pb-3">
-                <div class="flex items-center gap-1.5">
-                  <div class="w-2 h-2 sm:w-2.5 sm:h-2.5 bg-gray-950 border border-gray-950"></div>
-                  <div class="w-2 h-2 sm:w-2.5 sm:h-2.5 bg-[#0038FF] border border-gray-950"></div>
-                  <div class="w-2 h-2 sm:w-2.5 sm:h-2.5 bg-[#FACC15] border border-gray-950"></div>
-                  <span
-                    class="ml-2 font-mono text-[8px] sm:text-[9px] font-black uppercase text-gray-500 tracking-widest hidden sm:inline-block">C++
-                    PS2RECOMP OPENGL</span>
-                </div>
+              class="h-full group bg-white border-2 border-t-[4px] border-gray-950 border-t-[#0038FF] rounded-[20px] p-5 sm:p-6 shadow-[4px_4px_0_0_rgba(0,0,0,1)] hover:-translate-y-1 hover:shadow-[8px_8px_0_0_rgba(0,0,0,1)] transition-all flex flex-col justify-between">
+              <div class="flex justify-between items-center gap-2 mb-4 border-b-2 border-gray-950 pb-3">
                 <span
-                  class="github-date font-mono text-[8px] sm:text-[9px] font-black tracking-widest text-gray-950 border-b border-gray-950 border-dashed"
+                  class="font-mono text-[10px] font-black uppercase bg-[#0038FF] text-white px-3 py-1 rounded-full border-2 border-gray-950">GAME
+                  / RECOMP</span>
+                <span
+                  class="github-date font-mono text-[10px] font-bold tracking-wider text-gray-600"
                   data-repo="ryyv3nn/Digimon-RA2" data-fallback="2026-12-20">SYNCING...</span>
               </div>
 
-
-              <div class="mb-2 sm:mb-4">
-                <div class="flex justify-between items-end mb-1 sm:mb-2">
-                  <h3
-                    class="font-oswald text-2xl sm:text-3xl lg:text-4xl font-bold uppercase tracking-tighter text-gray-950 leading-none">
-                    Digimon RA2</h3>
-                  <span
-                    class="font-mono text-[9px] font-bold text-gray-950 bg-gray-100 px-2 py-1 rounded-md border border-gray-200 hidden xl:inline-block">(ps2-recomp)</span>
-                </div>
-
-                <div class="flex flex-wrap gap-1.5">
-                  <span
-                    class="font-mono text-[7px] sm:text-[8px] font-black uppercase bg-[#0038FF] text-white px-2.5 py-0.5 sm:px-3 sm:py-1 rounded-full border-2 border-gray-950">GAME
-                    / STATIC RECOMP</span>
-                </div>
+              <div class="mb-4">
+                <h3
+                  class="font-oswald text-2xl sm:text-3xl font-bold uppercase tracking-tighter text-gray-950 leading-none mb-3">
+                  Digimon RA2</h3>
+                <p class="font-mono text-xs sm:text-sm text-gray-600 leading-relaxed">
+                  Native PC port of PS2 Digimon Rumble Arena 2 via MIPS static recompilation with OpenGL 3.3 and ImGui.
+                </p>
               </div>
 
-
-              <p
-                class="font-mono text-[10px] sm:text-xs text-gray-600 leading-relaxed border-b-2 border-gray-950 pb-2.5 mb-2.5 sm:pb-5 sm:mb-4">
-                Native PC port of PS2 Digimon Rumble Arena 2 via MIPS static recompilation. Features OpenGL 3.3 shaders, ImGui F1 overlay, and FPS tuning.
-              </p>
-
-
-              <div class="flex items-center justify-between mt-auto">
+              <div class="flex items-center justify-between flex-wrap gap-2 mt-auto pt-4 border-t-2 border-gray-950">
                 <div class="flex gap-1.5 flex-wrap">
                   <span
-                    class="font-mono text-[7px] sm:text-[8px] font-black uppercase bg-white text-gray-950 px-2.5 py-0.5 sm:px-3 sm:py-1 border-2 border-gray-950 rounded-full">C++</span>
+                    class="font-mono text-[10px] font-black uppercase bg-white text-gray-950 px-2.5 py-1 border-2 border-gray-950 rounded-full">C++</span>
                   <span
-                    class="font-mono text-[7px] sm:text-[8px] font-black uppercase bg-white text-gray-950 px-2.5 py-0.5 sm:px-3 sm:py-1 border-2 border-gray-950 rounded-full">OPENGL</span>
+                    class="font-mono text-[10px] font-black uppercase bg-white text-gray-950 px-2.5 py-1 border-2 border-gray-950 rounded-full">OPENGL</span>
                   <span
-                    class="font-mono text-[7px] sm:text-[8px] font-black uppercase bg-white text-gray-950 px-2.5 py-0.5 sm:px-3 sm:py-1 border-2 border-gray-950 rounded-full">IMGUI</span>
+                    class="font-mono text-[10px] font-black uppercase bg-white text-gray-950 px-2.5 py-1 border-2 border-gray-950 rounded-full">IMGUI</span>
                 </div>
                 <div
-                  class="font-mono text-[8px] sm:text-[9px] font-black uppercase bg-[#0038FF] text-white px-2.5 py-1 sm:px-4 sm:py-2 border-2 border-gray-950 rounded-xl group-hover:bg-gray-950 transition-colors shadow-[2px_2px_0_0_rgba(0,0,0,1)] whitespace-nowrap ml-2">
-                  VIEW SOURCE [->]
+                  class="min-h-[44px] inline-flex items-center font-mono text-[10px] font-black uppercase bg-[#0038FF] text-white px-4 py-2 border-2 border-gray-950 rounded-xl group-hover:bg-gray-950 transition-colors shadow-[2px_2px_0_0_rgba(0,0,0,1)] whitespace-nowrap">
+                  VIEW SOURCE →
                 </div>
               </div>
             </a>
           </div>
 
-
-          <div class="project-reveal animate-float anim-dur-4-2 anim-delay-0-4" style="--card-idx: 4;">
+          <div class="project-reveal" style="--card-idx: 4;">
             <a href="https://github.com/ryyv3nn/Last-Signal" target="_blank" rel="noopener noreferrer"
-              class="h-full group relative -rotate-1 hover:rotate-0 bg-white border-2 border-t-[4px] border-gray-950 border-t-[#FF4D8D] rounded-[20px] p-4 sm:p-6 shadow-[4px_4px_0_0_rgba(0,0,0,1)] hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[8px_8px_0_0_rgba(0,0,0,1)] transition-all flex flex-col justify-between">
-
-              <div class="flex justify-between items-center mb-2 sm:mb-4 border-b-2 border-gray-950 pb-1.5 sm:pb-3">
-                <div class="flex items-center gap-1.5">
-                  <div class="w-2 h-2 sm:w-2.5 sm:h-2.5 bg-gray-950 border border-gray-950"></div>
-                  <div class="w-2 h-2 sm:w-2.5 sm:h-2.5 bg-[#FF4D8D] border border-gray-950"></div>
-                  <div class="w-2 h-2 sm:w-2.5 sm:h-2.5 bg-[#FACC15] border border-gray-950"></div>
-                  <span
-                    class="ml-2 font-mono text-[8px] sm:text-[9px] font-black uppercase text-gray-500 tracking-widest hidden sm:inline-block">GODOT
-                    GDSCRIPT 2D</span>
-                </div>
+              class="h-full group bg-white border-2 border-t-[4px] border-gray-950 border-t-[#FF4D8D] rounded-[20px] p-5 sm:p-6 shadow-[4px_4px_0_0_rgba(0,0,0,1)] hover:-translate-y-1 hover:shadow-[8px_8px_0_0_rgba(0,0,0,1)] transition-all flex flex-col justify-between">
+              <div class="flex justify-between items-center gap-2 mb-4 border-b-2 border-gray-950 pb-3">
                 <span
-                  class="github-date font-mono text-[8px] sm:text-[9px] font-black tracking-widest text-gray-950 border-b border-gray-950 border-dashed"
+                  class="font-mono text-[10px] font-black uppercase bg-[#FF4D8D] text-gray-950 px-3 py-1 rounded-full border-2 border-gray-950">GAME
+                  / 2D HORROR</span>
+                <span
+                  class="github-date font-mono text-[10px] font-bold tracking-wider text-gray-600"
                   data-repo="ryyv3nn/Last-Signal" data-fallback="2026-12-21">SYNCING...</span>
               </div>
 
-
-              <div class="mb-2 sm:mb-4">
-                <div class="flex justify-between items-end mb-1 sm:mb-2">
-                  <h3
-                    class="font-oswald text-2xl sm:text-3xl lg:text-4xl font-bold uppercase tracking-tighter text-gray-950 leading-none">
-                    Last Signal</h3>
-                  <span
-                    class="font-mono text-[9px] font-bold text-gray-950 bg-gray-100 px-2 py-1 rounded-md border border-gray-200 hidden xl:inline-block">(last-signal)</span>
-                </div>
-
-                <div class="flex flex-wrap gap-1.5">
-                  <span
-                    class="font-mono text-[7px] sm:text-[8px] font-black uppercase bg-[#FF4D8D] text-white px-2.5 py-0.5 sm:px-3 sm:py-1 rounded-full border-2 border-gray-950">GAME
-                    / SURVIVAL HORROR</span>
-                </div>
+              <div class="mb-4">
+                <h3
+                  class="font-oswald text-2xl sm:text-3xl font-bold uppercase tracking-tighter text-gray-950 leading-none mb-3">
+                  Last Signal</h3>
+                <p class="font-mono text-xs sm:text-sm text-gray-600 leading-relaxed">
+                  Top-down 2D pixel-art survival horror built in Godot 4 with 3 zombie waves, NPC allies, and extraction.
+                </p>
               </div>
 
-
-              <p
-                class="font-mono text-[10px] sm:text-xs text-gray-600 leading-relaxed border-b-2 border-gray-950 pb-2.5 mb-2.5 sm:pb-5 sm:mb-4">
-                2D pixel-art top-down survival horror built in Godot 4.8. Survive 3 zombie waves, team up with NPCs, and evacuate by helicopter.
-              </p>
-
-
-              <div class="flex items-center justify-between mt-auto">
+              <div class="flex items-center justify-between flex-wrap gap-2 mt-auto pt-4 border-t-2 border-gray-950">
                 <div class="flex gap-1.5 flex-wrap">
                   <span
-                    class="font-mono text-[7px] sm:text-[8px] font-black uppercase bg-white text-gray-950 px-2.5 py-0.5 sm:px-3 sm:py-1 border-2 border-gray-950 rounded-full">GODOT 4</span>
+                    class="font-mono text-[10px] font-black uppercase bg-white text-gray-950 px-2.5 py-1 border-2 border-gray-950 rounded-full">GODOT 4</span>
                   <span
-                    class="font-mono text-[7px] sm:text-[8px] font-black uppercase bg-white text-gray-950 px-2.5 py-0.5 sm:px-3 sm:py-1 border-2 border-gray-950 rounded-full">GDSCRIPT</span>
+                    class="font-mono text-[10px] font-black uppercase bg-white text-gray-950 px-2.5 py-1 border-2 border-gray-950 rounded-full">GDSCRIPT</span>
                   <span
-                    class="font-mono text-[7px] sm:text-[8px] font-black uppercase bg-white text-gray-950 px-2.5 py-0.5 sm:px-3 sm:py-1 border-2 border-gray-950 rounded-full">PIXEL ART</span>
+                    class="font-mono text-[10px] font-black uppercase bg-white text-gray-950 px-2.5 py-1 border-2 border-gray-950 rounded-full">PIXEL ART</span>
                 </div>
                 <div
-                  class="font-mono text-[8px] sm:text-[9px] font-black uppercase bg-[#FF4D8D] text-white px-2.5 py-1 sm:px-4 sm:py-2 border-2 border-gray-950 rounded-xl group-hover:bg-gray-950 transition-colors shadow-[2px_2px_0_0_rgba(0,0,0,1)] whitespace-nowrap ml-2">
-                  VIEW SOURCE [->]
+                  class="min-h-[44px] inline-flex items-center font-mono text-[10px] font-black uppercase bg-[#FF4D8D] text-gray-950 px-4 py-2 border-2 border-gray-950 rounded-xl group-hover:bg-gray-950 group-hover:text-white transition-colors shadow-[2px_2px_0_0_rgba(0,0,0,1)] whitespace-nowrap">
+                  VIEW SOURCE →
                 </div>
               </div>
             </a>
           </div>
 
-
-          <div class="project-reveal animate-float anim-dur-4-5 anim-delay-0-2" style="--card-idx: 5;">
+          <div class="project-reveal" style="--card-idx: 5;">
             <a href="https://github.com/ryyv3nn/Daily" target="_blank" rel="noopener noreferrer"
-              class="h-full group relative rotate-1 hover:rotate-0 bg-white border-2 border-t-[4px] border-gray-950 border-t-[#FACC15] rounded-[20px] p-4 sm:p-6 shadow-[4px_4px_0_0_rgba(0,0,0,1)] hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[8px_8px_0_0_rgba(0,0,0,1)] transition-all flex flex-col justify-between">
-
-              <div class="flex justify-between items-center mb-2 sm:mb-4 border-b-2 border-gray-950 pb-1.5 sm:pb-3">
-                <div class="flex items-center gap-1.5">
-                  <div class="w-2 h-2 sm:w-2.5 sm:h-2.5 bg-gray-950 border border-gray-950"></div>
-                  <div class="w-2 h-2 sm:w-2.5 sm:h-2.5 bg-[#FACC15] border border-gray-950"></div>
-                  <div class="w-2 h-2 sm:w-2.5 sm:h-2.5 bg-[#0038FF] border border-gray-950"></div>
-                  <span
-                    class="ml-2 font-mono text-[8px] sm:text-[9px] font-black uppercase text-gray-500 tracking-widest hidden sm:inline-block">FLUTTER
-                    SQLITE DRIFT</span>
-                </div>
+              class="h-full group bg-white border-2 border-t-[4px] border-gray-950 border-t-[#FACC15] rounded-[20px] p-5 sm:p-6 shadow-[4px_4px_0_0_rgba(0,0,0,1)] hover:-translate-y-1 hover:shadow-[8px_8px_0_0_rgba(0,0,0,1)] transition-all flex flex-col justify-between">
+              <div class="flex justify-between items-center gap-2 mb-4 border-b-2 border-gray-950 pb-3">
                 <span
-                  class="github-date font-mono text-[8px] sm:text-[9px] font-black tracking-widest text-gray-950 border-b border-gray-950 border-dashed"
+                  class="font-mono text-[10px] font-black uppercase bg-[#FACC15] text-gray-950 px-3 py-1 rounded-full border-2 border-gray-950">MOBILE
+                  / APP</span>
+                <span
+                  class="github-date font-mono text-[10px] font-bold tracking-wider text-gray-600"
                   data-repo="ryyv3nn/Daily" data-fallback="2026-12-28">SYNCING...</span>
               </div>
 
-
-              <div class="mb-2 sm:mb-4">
-                <div class="flex justify-between items-end mb-1 sm:mb-2">
-                  <h3
-                    class="font-oswald text-2xl sm:text-3xl lg:text-4xl font-bold uppercase tracking-tighter text-gray-950 leading-none">
-                    Daily</h3>
-                  <span
-                    class="font-mono text-[9px] font-bold text-gray-950 bg-gray-100 px-2 py-1 rounded-md border border-gray-200 hidden xl:inline-block">(daily-hub)</span>
-                </div>
-
-                <div class="flex flex-wrap gap-1.5">
-                  <span
-                    class="font-mono text-[7px] sm:text-[8px] font-black uppercase bg-[#FACC15] text-gray-950 px-2.5 py-0.5 sm:px-3 sm:py-1 rounded-full border-2 border-gray-950">MOBILE
-                    / PRODUCTIVITY</span>
-                </div>
+              <div class="mb-4">
+                <h3
+                  class="font-oswald text-2xl sm:text-3xl font-bold uppercase tracking-tighter text-gray-950 leading-none mb-3">
+                  Daily</h3>
+                <p class="font-mono text-xs sm:text-sm text-gray-600 leading-relaxed">
+                  Offline-first Flutter hub uniting class schedule, skip quota, multi-wallet finance, tasks, and JSON backup.
+                </p>
               </div>
 
-
-              <p
-                class="font-mono text-[10px] sm:text-xs text-gray-600 leading-relaxed border-b-2 border-gray-950 pb-2.5 mb-2.5 sm:pb-5 sm:mb-4">
-                Offline-first Android daily hub built with Flutter & SQLite. Combines class schedule, attendance quota, multi-wallet finance, tasks, and JSON backup.
-              </p>
-
-
-              <div class="flex items-center justify-between mt-auto">
+              <div class="flex items-center justify-between flex-wrap gap-2 mt-auto pt-4 border-t-2 border-gray-950">
                 <div class="flex gap-1.5 flex-wrap">
                   <span
-                    class="font-mono text-[7px] sm:text-[8px] font-black uppercase bg-white text-gray-950 px-2.5 py-0.5 sm:px-3 sm:py-1 border-2 border-gray-950 rounded-full">FLUTTER</span>
+                    class="font-mono text-[10px] font-black uppercase bg-white text-gray-950 px-2.5 py-1 border-2 border-gray-950 rounded-full">FLUTTER</span>
                   <span
-                    class="font-mono text-[7px] sm:text-[8px] font-black uppercase bg-white text-gray-950 px-2.5 py-0.5 sm:px-3 sm:py-1 border-2 border-gray-950 rounded-full">DRIFT</span>
+                    class="font-mono text-[10px] font-black uppercase bg-white text-gray-950 px-2.5 py-1 border-2 border-gray-950 rounded-full">DRIFT</span>
                   <span
-                    class="font-mono text-[7px] sm:text-[8px] font-black uppercase bg-white text-gray-950 px-2.5 py-0.5 sm:px-3 sm:py-1 border-2 border-gray-950 rounded-full">DART</span>
+                    class="font-mono text-[10px] font-black uppercase bg-white text-gray-950 px-2.5 py-1 border-2 border-gray-950 rounded-full">DART</span>
                 </div>
                 <div
-                  class="font-mono text-[8px] sm:text-[9px] font-black uppercase bg-[#FACC15] text-gray-950 px-2.5 py-1 sm:px-4 sm:py-2 border-2 border-gray-950 rounded-xl group-hover:bg-gray-950 group-hover:text-white transition-colors shadow-[2px_2px_0_0_rgba(0,0,0,1)] whitespace-nowrap ml-2">
-                  VIEW SOURCE [->]
+                  class="min-h-[44px] inline-flex items-center font-mono text-[10px] font-black uppercase bg-[#FACC15] text-gray-950 px-4 py-2 border-2 border-gray-950 rounded-xl group-hover:bg-gray-950 group-hover:text-white transition-colors shadow-[2px_2px_0_0_rgba(0,0,0,1)] whitespace-nowrap">
+                  VIEW SOURCE →
                 </div>
               </div>
             </a>
           </div>
 
-        </div>
-
-
-        <div
-          class="shrink-0 w-full pt-4 mt-6 md:mt-8 border-t-2 border-gray-950 flex justify-between items-end font-mono text-[9px] sm:text-xs uppercase font-black text-gray-950 relative z-20 bg-white/80 backdrop-blur-sm">
-          <span class="tracking-widest">02
-            // WEB PROJECTS</span>
-          <span class="tracking-widest text-right">SELECTED
-            WORKS</span>
         </div>
 
       </div>
@@ -1022,42 +735,26 @@
   </section>
 
   <!-- Gallery -->
-  <section id="gallery" class="py-8 sm:py-12 lg:py-16 bg-[#FAFAFA] border-t-2 border-gray-950 relative overflow-hidden">
+  <section id="gallery" class="py-10 sm:py-14 lg:py-16 bg-[#FAFAFA] border-t-2 border-gray-950 relative overflow-hidden">
 
-    <div class="relative z-10 flex-1 w-[94%] sm:w-[96%] max-w-[1800px] mx-auto flex items-center justify-center">
-
+    <div class="relative z-10 flex-1 w-[94%] sm:w-[96%] max-w-[1600px] mx-auto flex items-center justify-center">
 
       <div
-        class="w-full bg-white border-2 border-gray-950 rounded-3xl shadow-none sm:shadow-[12px_12px_0_0_rgba(0,0,0,0.9)] px-5 py-6 sm:px-10 sm:py-8 lg:px-12 lg:py-10 relative overflow-hidden flex flex-col bg-grid-pattern">
+        class="w-full bg-white border-2 border-gray-950 rounded-3xl shadow-none sm:shadow-[10px_10px_0_0_rgba(0,0,0,0.9)] px-5 py-6 sm:px-10 sm:py-8 lg:px-12 lg:py-10 relative overflow-hidden flex flex-col bg-grid-pattern">
 
-
-
-        <div class="flex items-end justify-between mb-10 pb-5 border-b-2 border-gray-950">
-          <div>
-            <div class="font-mono text-[10px] font-black uppercase text-gray-400 tracking-widest mb-1">03 / VISUAL WORK
-            </div>
-            <h2 class="font-oswald text-5xl sm:text-7xl font-bold uppercase leading-none tracking-tighter">DESAIN<span
-                class="text-[#FF4D8D]">.</span>GALLERY</h2>
-          </div>
+        <div class="flex flex-wrap items-center justify-between gap-4 mb-8 pb-5 border-b-2 border-gray-950">
+          <h2 class="font-oswald text-4xl sm:text-6xl font-bold uppercase leading-none tracking-tighter">DESAIN<span
+              class="text-[#FF4D8D]">.</span>GALLERY</h2>
           <span
-            class="hidden sm:block font-mono text-[9px] font-black uppercase text-gray-400 tracking-widest self-start">CLICK
+            class="hidden sm:block font-mono text-[10px] font-black uppercase text-gray-500 dark:text-zinc-400 tracking-widest">CLICK
             TO PREVIEW →</span>
         </div>
 
-
-        <div class="w-full mt-4 pb-3 pr-3">
+        <div class="w-full mt-2 pb-2">
           <div id="desain-gallery"
-            class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-3 sm:gap-4 lg:gap-6 items-start">
+            class="flex flex-wrap justify-center gap-4 sm:gap-5 lg:gap-6 items-start">
 
           </div>
-        </div>
-
-        <div
-          class="shrink-0 w-full pt-4 mt-6 md:mt-8 border-t-2 border-gray-950 flex justify-between items-end font-mono text-[9px] sm:text-xs uppercase font-black text-gray-950 relative z-20 bg-white/80 backdrop-blur-sm">
-          <span class="tracking-widest">03
-            // VISUAL WORK</span>
-          <span class="tracking-widest text-right">DESAIN
-            GALLERY</span>
         </div>
 
       </div>
@@ -1078,13 +775,12 @@
       <div class="p-6 sm:p-8 lg:p-10 bg-white grid-pattern flex flex-col justify-between">
         <div class="flex flex-wrap sm:flex-nowrap items-center justify-between gap-2.5 mb-3">
           <div
-            class="whitespace-nowrap font-mono text-[8px] sm:text-[10px] font-black uppercase tracking-wider text-gray-950 bg-[#4ADE80] inline-block px-2 sm:px-2.5 py-1 border-2 border-gray-950 rounded-xl shadow-[2px_2px_0_0_rgba(0,0,0,1)]">
-            [ AVAILABLE FOR WORK ]
+            class="min-h-[44px] inline-flex items-center whitespace-nowrap font-mono text-[10px] font-black uppercase tracking-wider text-gray-950 bg-[#4ADE80] px-3 py-1.5 border-2 border-gray-950 rounded-xl shadow-[2px_2px_0_0_rgba(0,0,0,1)]">
+            AVAILABLE FOR WORK
           </div>
           <button id="open-feedback-btn" type="button"
-            class="feedback-note whitespace-nowrap group inline-flex items-center gap-1.5 bg-white text-gray-950 border-2 border-gray-950 rounded-xl px-2 sm:px-2.5 py-1 shadow-[2px_2px_0_0_rgba(0,0,0,1)] hover:bg-[#FF4D8D] hover:text-white hover:shadow-none hover:translate-x-0.5 hover:translate-y-0.5 active:bg-[#FF4D8D] active:text-white transition-all text-left cursor-pointer">
-            <span class="w-1.5 h-1.5 rounded-full bg-gray-950 group-hover:bg-white transition-colors shrink-0"></span>
-            <span class="whitespace-nowrap font-mono text-[8px] sm:text-[10px] font-black uppercase tracking-wider">[ LEAVE A NOTE ↗ ]</span>
+            class="feedback-note min-h-[44px] whitespace-nowrap group inline-flex items-center gap-1.5 bg-white text-gray-950 border-2 border-gray-950 rounded-xl px-3 py-1.5 shadow-[2px_2px_0_0_rgba(0,0,0,1)] hover:bg-[#FF4D8D] hover:text-gray-950 hover:shadow-none hover:translate-x-0.5 hover:translate-y-0.5 active:bg-[#FF4D8D] transition-all text-left cursor-pointer">
+            <span class="whitespace-nowrap font-mono text-[10px] font-black uppercase tracking-wider">LEAVE A NOTE ↗</span>
           </button>
         </div>
         <div class="mt-2 sm:mt-4">
@@ -1092,19 +788,19 @@
             class="font-oswald text-3xl sm:text-6xl font-black uppercase tracking-tighter text-gray-950 leading-none mb-2 hover:text-[#0038FF] transition-colors cursor-default">
             RYVEN<span class="text-[#FF4D8D]">.</span>
           </h2>
-          <p class="font-mono text-[8px] sm:text-[9px] font-black uppercase tracking-widest text-gray-500 max-w-sm">
-            UI/UX Enthusiast · Web Developer
+          <p class="font-mono text-[10px] sm:text-xs font-black uppercase tracking-wider text-gray-500 max-w-md">
+            Frontend Developer · UI/UX & Graphic Designer
           </p>
         </div>
       </div>
 
 
-      <div class="p-6 sm:p-8 lg:p-10 bg-[#F4F2EB] flex flex-col justify-center gap-2 lg:gap-3">
+      <div class="p-6 sm:p-8 lg:p-10 bg-[#F4F2EB] flex flex-col justify-center gap-3">
         <a href="https://github.com/ryyv3nn" target="_blank" rel="noopener noreferrer"
-          class="group relative w-full bg-white border-2 border-gray-950 rounded-xl p-1.5 sm:p-3 flex items-center justify-between shadow-[4px_4px_0_0_rgba(0,0,0,1)] hover:shadow-[6px_6px_0_0_rgba(0,0,0,1)] hover:-translate-y-1 transition-all">
+          class="min-h-[48px] group relative w-full bg-white border-2 border-gray-950 rounded-xl p-2.5 sm:p-3.5 flex items-center justify-between shadow-[4px_4px_0_0_rgba(0,0,0,1)] hover:shadow-[6px_6px_0_0_rgba(0,0,0,1)] hover:-translate-y-1 transition-all">
           <span class="font-oswald text-lg sm:text-2xl font-bold uppercase tracking-tighter text-gray-950">GITHUB</span>
           <div
-            class="w-6 h-6 sm:w-8 sm:h-8 rounded-full bg-[#0038FF] border border-gray-950 flex items-center justify-center group-hover:scale-110 group-hover:-rotate-12 transition-transform shadow-[2px_2px_0_0_rgba(0,0,0,1)]">
+            class="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-[#0038FF] border border-gray-950 flex items-center justify-center group-hover:scale-110 group-hover:-rotate-12 transition-transform shadow-[2px_2px_0_0_rgba(0,0,0,1)]">
             <svg class="w-3.5 h-3.5 sm:w-4 sm:h-4 text-white" fill="none" stroke="currentColor" stroke-width="2.5"
               viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M17 7H7M17 7V17" />
@@ -1112,12 +808,12 @@
           </div>
         </a>
         <a href="https://www.instagram.com/fabiiyaan_/" target="_blank" rel="noopener noreferrer"
-          class="group relative w-full bg-white border-2 border-gray-950 rounded-xl p-1.5 sm:p-3 flex items-center justify-between shadow-[4px_4px_0_0_rgba(0,0,0,1)] hover:shadow-[6px_6px_0_0_rgba(0,0,0,1)] hover:-translate-y-1 transition-all mt-2 lg:mt-0">
+          class="min-h-[48px] group relative w-full bg-white border-2 border-gray-950 rounded-xl p-2.5 sm:p-3.5 flex items-center justify-between shadow-[4px_4px_0_0_rgba(0,0,0,1)] hover:shadow-[6px_6px_0_0_rgba(0,0,0,1)] hover:-translate-y-1 transition-all">
           <span
             class="font-oswald text-lg sm:text-2xl font-bold uppercase tracking-tighter text-gray-950">INSTAGRAM</span>
           <div
-            class="w-6 h-6 sm:w-8 sm:h-8 rounded-full bg-[#FF4D8D] border border-gray-950 flex items-center justify-center group-hover:scale-110 group-hover:-rotate-12 transition-transform shadow-[2px_2px_0_0_rgba(0,0,0,1)]">
-            <svg class="w-3.5 h-3.5 sm:w-4 sm:h-4 text-white" fill="none" stroke="currentColor" stroke-width="2.5"
+            class="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-[#FF4D8D] border border-gray-950 flex items-center justify-center group-hover:scale-110 group-hover:-rotate-12 transition-transform shadow-[2px_2px_0_0_rgba(0,0,0,1)]">
+            <svg class="w-3.5 h-3.5 sm:w-4 sm:h-4 text-gray-950" fill="none" stroke="currentColor" stroke-width="2.5"
               viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M17 7H7M17 7V17" />
             </svg>
@@ -1129,18 +825,16 @@
 
 
     <div
-      class="footer-bottom-bar bg-gray-950 text-white w-full py-3 px-3 sm:py-4 sm:px-8 flex flex-col md:flex-row items-center justify-between gap-3 sm:gap-4 font-mono text-[9px] sm:text-[10px] font-black uppercase tracking-widest">
+      class="footer-bottom-bar bg-gray-950 text-white w-full py-3 px-3 sm:py-4 sm:px-8 flex flex-col md:flex-row items-center justify-between gap-3 sm:gap-4 font-mono text-[10px] font-black uppercase tracking-widest">
       <div class="flex items-center gap-3">
-        <span>© 2023 Fabian Hendriyansah.</span>
-        <span class="text-gray-600 hidden sm:inline-block">/</span>
-        <span class="hidden sm:inline-block text-gray-400">BUILT WITH HTML · CSS · JS</span>
+        <span>© 2026 Fabian Hendriyansah.</span>
       </div>
 
     </div>
 
   </footer>
 
-  <script src="script.js?v=15.9"></script>
+  <script src="script.js?v=16.0"></script>
 </body>
 
 </html>
