@@ -169,12 +169,18 @@ html.dark #page-progress-bar {
 .gallery-reveal {
   opacity: 0;
   transform: translateY(28px) rotate(var(--rot, 1deg)) scale(0.95);
-  transition: opacity 0.5s ease, transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: opacity 0.45s ease, transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.gallery-reveal:not(.gallery-visible) {
+  transition-delay: 0ms !important;
+  animation: none !important;
 }
 
 .gallery-reveal.gallery-visible {
   opacity: 1;
   transform: translateY(0) rotate(var(--rot, 1deg)) scale(1);
+  transition-delay: calc(var(--idx, 0) * 60ms);
 }
 
 /* Idle float after reveal, staggered per tile (Hardware-accelerated) */
@@ -240,17 +246,18 @@ html.dark #page-progress-bar {
   transform: translate3d(0, 32px, 0) scale(0.96);
   transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1),
               transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
-  transition-delay: calc(var(--card-idx, 0) * 80ms);
 }
 
 .project-reveal:not(.project-visible) {
+  transition-delay: 0ms !important;
   animation: none !important;
 }
 
 .project-reveal.project-visible {
   opacity: 1;
   transform: translate3d(0, 0, 0) scale(1);
-  animation-delay: calc(var(--card-idx, 0) * 80ms + 550ms);
+  transition-delay: calc(var(--card-idx, 0) * 70ms);
+  animation-delay: calc(var(--card-idx, 0) * 70ms + 550ms);
 }
 
 .project-reveal:hover {

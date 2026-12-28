@@ -275,59 +275,57 @@ document.addEventListener("DOMContentLoaded", () => {
       const imgPath = `img/${name}.webp`;
       const item = document.createElement("div");
       item.className = "gallery-item gallery-reveal";
-      item.style.transitionDelay = `${idx * 60}ms`;
       item.innerHTML = `<img src="${imgPath}" alt="${name}" loading="lazy" decoding="async">`;
       item.addEventListener("click", () => openLightbox(idx));
       gallery.appendChild(item);
     });
 
-    // Scroll-reveal & Viewport Play/Pause with IntersectionObserver
-    const revealObserver = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add("gallery-visible");
-          entry.target.classList.remove("anim-paused");
-        } else {
-          if (entry.target.classList.contains("gallery-visible")) {
+    // Scroll-reveal & Replay on Re-entry with IntersectionObserver
+    if ("IntersectionObserver" in window) {
+      const revealObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("gallery-visible");
+            entry.target.classList.remove("anim-paused");
+          } else {
+            entry.target.classList.remove("gallery-visible");
             entry.target.classList.add("anim-paused");
           }
-        }
+        });
+      }, { threshold: 0.05, rootMargin: "0px 0px -20px 0px" });
+
+      gallery.querySelectorAll(".gallery-reveal").forEach((el, idx) => {
+        el.style.setProperty("--idx", idx);
+        revealObserver.observe(el);
       });
-    }, { threshold: 0.05, rootMargin: "150px 0px" });
-
-    gallery.querySelectorAll(".gallery-reveal").forEach(el => revealObserver.observe(el));
-
-    // Fallback reveal
-    setTimeout(() => {
+    } else {
       gallery.querySelectorAll(".gallery-reveal").forEach(el => el.classList.add("gallery-visible"));
-    }, 800);
+    }
   }
 
-  // Projects Scroll Reveal & Viewport Play/Pause
+  // Projects Scroll Reveal & Replay on Re-entry
   const projectCards = document.querySelectorAll("#projects .project-reveal");
   if (projectCards.length > 0) {
-    const projectObserver = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add("project-visible");
-          entry.target.classList.remove("anim-paused");
-        } else {
-          if (entry.target.classList.contains("project-visible")) {
+    if ("IntersectionObserver" in window) {
+      const projectObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("project-visible");
+            entry.target.classList.remove("anim-paused");
+          } else {
+            entry.target.classList.remove("project-visible");
             entry.target.classList.add("anim-paused");
           }
-        }
+        });
+      }, { threshold: 0.05, rootMargin: "0px 0px -20px 0px" });
+
+      projectCards.forEach((card, idx) => {
+        card.style.setProperty("--card-idx", idx);
+        projectObserver.observe(card);
       });
-    }, { threshold: 0.05, rootMargin: "150px 0px" });
-
-    projectCards.forEach((card, idx) => {
-      card.style.setProperty("--card-idx", idx);
-      projectObserver.observe(card);
-    });
-
-    // Fallback reveal
-    setTimeout(() => {
+    } else {
       projectCards.forEach(c => c.classList.add("project-visible"));
-    }, 800);
+    }
   }
 
   // CLI Terminal Easter Egg (open with ` or ~)
