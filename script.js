@@ -391,7 +391,7 @@ document.addEventListener("DOMContentLoaded", () => {
           ],
           skills: "HTML, CSS, JS, Tailwind, Python, PHP, Laravel, Docker, Git, Figma.",
           projects: [
-            "Projects: Weather App, Sign Language AI, Image Upscaler, Pharma Medic, Digimon RA2, Last Signal, Daily.",
+            "Projects: Jamkot, Sticker, Pharma Medic, Digimon RA2, Last Signal, Daily.",
             "Scroll through the 'WEB PROJECTS' section for live links!"
           ],
           contact: [
