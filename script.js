@@ -341,7 +341,7 @@ document.addEventListener("DOMContentLoaded", () => {
           <button id="terminal-close" aria-label="Close terminal">X</button>
         </div>
         <div id="terminal-output">
-          <p>FabianOS (c) 2026. All rights reserved.</p>
+          <p>FabianOS (c) 2027. All rights reserved.</p>
           <p>Type <span style="color:var(--accent-color);">help</span> for a list of available commands.</p>
         </div>
         <div class="terminal-input-line">
